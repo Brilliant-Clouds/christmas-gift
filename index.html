@@ -54,7 +54,7 @@ button:hover{transform:translateY(-2px) scale(1.03)}button:active{transform:scal
 <div class="shadow"></div>
 <button id="accept">接受礼物</button>
 </main>
-<div class="modal" id="modal"><video id="v" controls playsinline loop id="vid"></video>
+<div class="modal" id="modal"><video id="v" controls playsinline loop></video>
 <button class="close" id="close">收下啦 ✕</button></div>
 <script>
 const snow=document.getElementById('snow');
@@ -72,7 +72,7 @@ let stage=1;
 document.getElementById('close').onclick=()=>{if(stage===1){stage=2;v.src=v2src;v.currentTime=0;v.play();document.getElementById('close').textContent='回到礼盒 ✕'}else{v.pause();modal.classList.remove('open');stage=1;document.getElementById('close').textContent='收下啦 ✕'}};
 </script>
 <script>
-async function loadVideo(prefix,n){let s='';for(let i=0;i<n;i++){s+=await (await fetch(prefix+'_'+i+'.txt')).text()}return 'data:video/mp4;base64,'+s}
+async function loadVideo(prefix,n){let s='';for(let i=0;i<n;i++){s+=await (await fetch(prefix+'_'+i+'.txt')).text()}const bin=atob(s);const bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return URL.createObjectURL(new Blob([bytes],{type:'video/mp4'}))}
 let v1src='',v2src='';
 loadVideo('v1',4).then(u=>{v1src=u;if(stage===1)v.src=u});
 loadVideo('v2',6).then(u=>v2src=u);
